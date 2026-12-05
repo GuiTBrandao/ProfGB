@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Códigos do Conselho de Classe</title>
+    <link rel="icon" type="image/x-icon" href="https://guitbrandao.github.io/FerramentasColegioPenseMM/favicon.ico">
+    <script>
+
+
+        //Gera lista Salas
+        const sala = {
+            sexto_ano: ["Ana Laura Santos Silva", "André Filipe Diniz De Paula", "Arthur Moreira De Oliveira", "Christian Campos", "Davi Martins Lima", "Heitor Francisco Citelli", "Hian Silva Fernandes", "Isadora Lubarino Menezes", "Joana Horn Bonin", "João Lucas Morais", "Leonardo Araujo De Faria", "Leonardo Bendassolli Longhi", "Lorenzo Prokopenko Velozo", "Luís Felipe Ferrari", "Manoela Souza Cruz", "Maria Luiza Gomes Dutra", "Marina Genaro Pinto De Carvalho", "Miguel Carrer De Freitas", "Miguel Lucas Custódio", "Rafael Henrique Brito Vidolin", "Rafaela Maria Pulcinelli", "Rafaella Mendonça Villani", "Samuel Lucca Costa", "Sofia Simplicio Mariano", "Sophia Vieira De Souza", "Valentina Akemi Fialho Marisihiqui"],
+            setimo_ano: ["Abner Denis Ferreira", "Alice Teruel Alves De Almeida", "Beatriz Tanabe Bueno", "Betina Dante Do Vale", "Bruna Caetano Quaglio", "Bruno Otavio De Oliveira Rodrigues", "Caio Vinicius Alves De Souza", "Daniel Cabral De Souza  Peixoto", "Enzo Toledo Mendes", "Eva Maria Sereni", "Francisco Meneghetti Silveira", "Giovanna Dias Borges", "Helena Rocha Francisco Leandro", "Izadora Valentina Dias Da Conceição", "Levi Menandro Rocha", "Lorena Schiavon", "Lorenzo Dias Blander", "Lorenzo Ferreira Paiva", "Luisa Meneghetti Silveira", "Manuela De Carvalho Buffolo", "Manuela Luz Teruel", "Maria Eduarda De Souza Alves", "Maria Luiza Biazotto Pelizer", "Maria Luiza Maria Montefusco", "Mariana Libertini", "Mariana Tiene De Souza", "Marina Silva Lopes", "Mateus Vieira Cordeiro", "Maya Salgado De Rosa", "Miguel Andrade Vidolin", "Miguel Vitorino Silva", "Murilo Rodrigues Furigo", "Nicolas Ribeiro Felice De Lima", "Valentina Campos Pereira", "Valentina Libertini"],
+            oitavo_ano: ["Ana Julia Sanvido", "Carolina Da Silva Schiabel", "Gustavo Lima Davoli", "Igor Denardi Benedito", "Isabella Morila De Cesare", "Jaime Vendrame Villalva", "Luiz Gustavo Mandu Raimundo", "Manuella Gomes Ferreira", "Maria Eduarda Da Silva Pedroso", "Maria Júlia Comito Menegon", "Matheus Perinotti Tagliaferro", "Matheus Pietro Sales De Aragão", "Miguel Carvalho Costa Furtado De Oliveira", "Pedro Enzzo Simplício Garcia", "Pedro Henrique De Lima Genuario", "Piettra Cegatti Roman Jorgi", "Rafael Vicente Marques De Souza", "Sarah Gabriele Vitório", "Sergio Paulo Berto De Lima", "Sophia Moreira Moizes"],
+            nono_ano: ["Ana Lívia Nogueira", "Emanuelle Ferreira Da Cruz Gonzales", "Enzo Sa Da Silva", "Guilherme Araujo De Faria", "Henrique Gabriel Franco Bordignon", "Izabella Portes", "João Gabriel Ferrari", "João Gabriel Marriel Paschoal", "Larissa Nascimento Vitor", "Laura De Amorim Salvador Da Silva", "Mariana Fernandes Martins", "Miguel Bitter Ribeiro", "Nicolas Romeu Caporossi", "Renato Rufino", "Victor Ferreira Rodrigues Dos Santos", "Vitor Gabriel Morila Marques"],
+            prim_med: ["Danilo Enrique Alves", "Emanuela Moreira Buscaratto", "Emanuelly Aquila Carli", "Gustavo De Carvalho Buffolo", "Kauã Gabriel Barbosa", "Manuela Bertoni Cunha", "Matheus De Souza Barboza", "Rafael Cesar Da Mata Divino", "Rafaela Dantas Da Cunha Rogero", "Valentina Simplício Garcia", "Vitória Ferreira Da Silva"],
+            segun_med: ["Ana Beatriz Da Silva Vicente Cardoso", "Ana Clara Brito Vidolin", "Christian Diogo Da Silva", "Daniel Guimarães Da Mata", "Gabriel Paulsen Cardozo", "Guilherme Seksenian Godinho", "João Paulo Garcia Françoso", "João Pedro Américo Antonio", "João Vitor Fernandes Henrique", "Lorena Oliva Bonfanti", "Marcelo Leme De Oliveira", "Maria Eduarda Rios Moreira", "Pedro Henrique Silva Trautmann", "Vinícius Parenti", "Yasmim Jhulia Guimarães"],
+            terc_med: ["Ana Luisa Rios Moreira", "Ana Luiza Diniz De Paula", "Arthur Vidal Siqueira Franco", "Cauã Salgado De Rosa", "Desirre Nicolle Nogarolli Ferreira Neto", "Giovana Rodrigues Furigo", "Igor Maroni Sabadini", "João Gabriel Silva Trautmann", "João Marcelo Honorio Moraes", "João Pedro Ribeiro Manara", "João Vitor Coelho Silva", "Juliano Aparecido Carvalho Silotto", "Lia Amaral Gavazzi", "Maria Clara Silva Gomes", "Maria Luisa Bianchi Malvezzi", "Olívia Teruel Silva", "Pedro Augusto Domingos", "Pedro Bertoni Cunha", "Pedro Faiad", "Rafael Dos Santos Bueno", "Rafael Mendes Pissinati", "Raphael Gonçalves Pazine", "Roberto Baptistela Neto", "Samuel Costa Vilares"]
+        };
+
+        function selecionarSala() {
+            const salaEscolhida = document.querySelector('input[name="turma"]:checked').value;
+            const select = document.getElementById("alunos");
+
+            select.innerHTML = '<option>Escolha um aluno</option>'
+
+            sala[salaEscolhida].forEach(item => {
+                const aluno = document.createElement("option");
+                aluno.value = item;
+                aluno.textContent = item;
+                select.appendChild(aluno);
+            });
+        }
+
+
+    </script>
+
+</head>
+<body>
+    <h2>Códigos para o Conselho de Classe - Mogi Mirim</h2>
+    <div style="text-align: center; margin: 40px;">
+
+    <form action="https://sheetdb.io/api/v1/cau4t3bwjvbgy" method="post" id="codigos_ab">
+
+        <p></strong>Professor, por favor, identifique-se:</strong></p>
+            <label>
+                <input type="text" name="professor">
+            </label>
+
+        <p><strong>Escolha a turma</strong></p>
+            <label>
+                <input type="radio" name="turma" value="sexto_ano" onchange="selecionarSala()"> 6º Ano
+            </label>
+
+            <label>
+                <input type="radio" name="turma" value="setimo_ano" onchange="selecionarSala()"> 7º Ano
+            </label>
+
+            <label>
+                <input type="radio" name="turma" value="oitavo_ano" onchange="selecionarSala()"> 8º Ano
+            </label>
+
+            <label>
+                <input type="radio" name="turma" value="nono_ano" onchange="selecionarSala()"> 9º Ano
+            </label>
+
+            <label>
+                <input type="radio" name="turma" value="prim_med" onchange="selecionarSala()"> 1° Médio
+            </label>
+
+            <label>
+                <input type="radio" name="turma" value="segun_med" onchange="selecionarSala()"> 2° Médio
+            </label>
+
+            <label>
+                <input type="radio" name="turma" value="terc_med" onchange="selecionarSala()"> 3º Médio
+            </label>
+        <p>Escolha o aluno</p>
+            <select id="alunos" name="aluno">
+                <option selected="selected">Escolha uma sala primeiro</option>
+            </select>
+
+    <div class="codigos">
+        <div class="colunaA">
+        <p><strong>Selecione os códigos A</strong></p>
+            <label class="depe"><input type="checkbox" name="A1" id="coda1" value="A1 ">A1</label>
+            <label class="depe"><input type="checkbox" name="A2" id="coda2" value="A2 ">A2</label>
+            <label class="depe"><input type="checkbox" name="A3" id="coda3" value="A3 ">A3</label>
+            <label class="depe"><input type="checkbox" name="A4" id="coda4" value="A4 ">A4</label>
+            <label class="depe"><input type="checkbox" name="A5" id="coda5" value="A5 ">A5</label>
+            <label class="depe"><input type="checkbox" name="A6" id="coda6" value="A6 ">A6</label>
+            <label class="depe"><label><input type="checkbox" name="A7" id="coda7" value="A7 ">A7</label>
+            <label class="depe"><input type="checkbox" name="A8" id="coda8" value="A8 ">A8</label>
+            <label class="depe"><input type="checkbox" name="A9" id="coda9" value="A9 ">A9</label>
+            <label class="depe"><input type="checkbox" name="A10" id="coda10" value="A10 ">A10</label>
+            <label class="depe"><input type="checkbox" name="A11" id="coda11" value="A11 ">A11</label>
+            <label class="depe"><input type="checkbox" name="A12" id="coda12" value="A12 ">A12</label>
+            <label class="depe"><input type="checkbox" name="A13" id="coda13" value="A13 ">A13</label>
+            <label class="depe"><input type="checkbox" name="A14" id="coda14" value="A14 ">A14</label>
+            <label class="depe"><input type="checkbox" name="A15" id="coda15" value="A15 ">A15</label>
+            <label class="depe"><input type="checkbox" name="A16" id="coda16" value="A16 ">A16</label>
+            <label class="depe"><input type="checkbox" name="A17" id="coda17" value="A17 ">A17</label>
+            <label class="depe"><input type="checkbox" name="A18" id="coda18" value="A18 ">A18</label>
+            <label class="depe"><input type="checkbox" name="A19" id="coda19" value="A19 ">A19</label>
+            <label class="depe"><input type="checkbox" name="A20" id="coda20" value="A20 ">A20</label>
+        </div>
+        <div class="colunaB">
+        <p><strong>Selecione os códigos B</strong></p>
+            <label class="depe"><input type="checkbox" name="B1" id="codb1" value="B1 ">B1</label>
+            <label class="depe"><input type="checkbox" name="B2" id="codb2" value="B2 ">B2</label>
+            <label class="depe"><input type="checkbox" name="B3" id="codb3" value="B3 ">B3</label>
+            <label class="depe"><input type="checkbox" name="B4" id="codb4" value="B4 ">B4</label>
+            <label class="depe"><input type="checkbox" name="B5" id="codb5" value="B5 ">B5</label>
+            <label class="depe"><input type="checkbox" name="B6" id="codb6" value="B6 ">B6</label>
+            <label class="depe"><input type="checkbox" name="B7" id="codb7" value="B7 ">B7</label>
+            <label class="depe"><input type="checkbox" name="B8" id="codb8" value="B8 ">B8</label>
+            <label class="depe"><input type="checkbox" name="B9" id="codb9" value="B9 ">B9</label>
+            <label class="depe"><input type="checkbox" name="B10" id="codb10" value="B10 ">B10</label>
+            <label class="depe"><input type="checkbox" name="B11" id="codb11" value="B11 ">B11</label>
+            <label class="depe"><input type="checkbox" name="B12" id="codb12" value="B12 ">B12</label>
+            <label class="depe"><input type="checkbox" name="B13" id="codb13" value="B13 ">B13</label>
+            <label class="depe"><input type="checkbox" name="B14" id="codb14" value="B14 ">B14</label>
+            <label class="depe"><input type="checkbox" name="B15" id="codb15" value="B15 ">B15</label>
+            <label class="depe"><input type="checkbox" name="B16" id="codb16" value="B16 ">B16</label>
+            <label class="depe"><input type="checkbox" name="B17" id="codb17" value="B17 ">B17</label>
+            <label class="depe"><input type="checkbox" name="B18" id="codb18" value="B18 ">B18</label>
+            <label class="depe"><input type="checkbox" name="B19" id="codb19" value="B19 ">B19</label>
+            <label class="depe"><input type="checkbox" name="B20" id="codb20" value="B20 ">B20</label>
+        </div>    
+    </div>
+
+            <br>
+            <br>
+        
+            <button type="submit" onclick="alert('Códigos Enviados')">Envio</button>
+            </form>
+    </div>
+
+        <script>
+        var form = document.getElementById("codigos_ab");
+            form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            fetch(form.action, {
+                method: "POST",
+                body: new FormData(
+                document.getElementById("codigos_ab")
+                )
+            })
+                .then((response) => response.json())
+                document.getElementById("codigos_ab").reset();
+            })
+    </script>
+    
+
+
+
+
+</body>
